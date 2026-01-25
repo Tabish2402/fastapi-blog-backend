@@ -22,10 +22,20 @@ def create(request:schemas.Blog,db:Session=Depends(get_db),current_user:int=Depe
      return blog.create(request,db,current_user.id)
 
 @router.delete('/blog/{id}',status_code=status.HTTP_204_NO_CONTENT)
-def destroy(id:int,db:Session=Depends(get_db),current_user:int=Depends(get_current_user)):
-    return blog.destroy(id,db)
+def destroy(
+    id: int,
+    db: Session = Depends(get_db),
+    current_user = Depends(get_current_user)
+):
+    return blog.destroy(id, db, current_user.id)
      
 
-@router.put('/blog/{id}',status_code=status.HTTP_202_ACCEPTED)
-def update(id:int,request:schemas.Blog,db:Session=Depends(get_db),current_user:int=Depends(get_current_user)):
-    return blog.update(id,request,db) 
+@router.put('/blog/{id}')
+def update(
+    id: int,
+    request: schemas.Blog,
+    db: Session = Depends(get_db),
+    current_user = Depends(get_current_user)
+):
+    return blog.update(id, request, db, current_user.id)
+
